@@ -1,27 +1,27 @@
 # Tweet Video Saver
 
-Tampermonkey-скрипт для скачивания видео и GIF из постов и процитированных постов в X (Twitter).
+A Tampermonkey userscript for downloading videos and GIFs from X (Twitter) posts and quoted posts.
 
-## Возможности
+## Features
 
-- **Нативная кнопка загрузки сразу после кнопки «Поделиться»** — автоматически подстраивается под актуальный интерфейс X (XDS / Tailwind) и классическую версию, поддерживает светлую и тёмную темы.
-- **Поддержка процитированных постов с видео** — кнопка появляется и на постах, в которых видео находится внутри цитаты (даже если в ленте отображается только превью-обложка без `<video>`).
-- **Быстрое скачивание в 1 клик (ЛКМ)** — сохраняет MP4 в максимальном доступном качестве с индикатором прогресса на кнопке.
-- **Меню выбора видео и качества**:
-  - Если в посте/цитате несколько видео (или видео есть и в основном посте, и в цитате), по клику открывается меню с выбором видео, разрешения и кнопкой **«Скачать все»**.
-  - **ПКМ** (или `Shift + клик`) по кнопке открывает выбор конкретного разрешения/битрейта или копирование прямой ссылки MP4.
-- **Двухуровневое получение ссылок**:
-  1. Пассивный перехват GraphQL-ответов X (`fetch` / `XMLHttpRequest`) — работает без лишних запросов, включая закрытые и NSFW-посты.
-  2. Автоматический фолбэк через `api.fxtwitter.com`, если пост не успел попасть в кэш.
-- **Совместимость с CSP / Trusted Types** — все элементы интерфейса создаются без `innerHTML`.
+- **Native download button right after Share** — matches X's current XDS/Tailwind UI as well as the classic layout, with automatic light/dark theme support.
+- **Quoted post video support** — automatically shows the download button on posts quoting a video, even when the timeline only renders a video thumbnail (`*_video_thumb/`) without mounting a `<video>` element.
+- **One-click best-quality download (Left-click)** — saves the highest-bitrate MP4 with a live progress badge on the button.
+- **Multi-video & quality picker**:
+  - When a post or quoted post contains multiple videos (or both the post and quote have videos), clicking opens a compact picker with source labels (`Post` / `Quote @user`), resolutions, and a **Download all** button.
+  - **Right-click** (or `Shift + Click`) on the download button opens a quality/bitrate picker and lets you copy the direct MP4 URL.
+- **Two-layer video resolution**:
+  1. Passive interception of X's own GraphQL responses (`fetch` / `XMLHttpRequest` at `document-start`) — caches MP4 variants with zero extra requests, including protected/NSFW posts.
+  2. Automatic fallback via `api.fxtwitter.com` if a post wasn't captured in the cache yet.
+- **CSP / Trusted Types safe** — all UI elements are constructed via DOM APIs without `innerHTML`.
 
-## Установка
+## Installation
 
-1. Установите расширение [Tampermonkey](https://www.tampermonkey.net/) (или Violentmonkey).
-2. Нажмите для прямой установки:
-   **[Установить tweet-video-saver.user.js](https://raw.githubusercontent.com/alexeygasenko/tweet-video-saver/main/tweet-video-saver.user.js)**
-3. Подтвердите установку и обновите вкладку с `x.com`.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) (or Violentmonkey).
+2. Click to install directly:
+   **[Install tweet-video-saver.user.js](https://raw.githubusercontent.com/alexeygasenko/tweet-video-saver/main/tweet-video-saver.user.js)**
+3. Confirm the installation and reload `x.com`.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)

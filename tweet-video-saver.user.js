@@ -2,7 +2,7 @@
 // @name         Tweet Video Saver (X / Twitter)
 // @namespace    https://github.com/alexeygasenko/tweet-video-saver
 // @version      1.0.0
-// @description  Скачивание видео и GIF из постов и процитированных постов X (Twitter). Кнопка загрузки добавляется сразу после кнопки «Поделиться».
+// @description  Download videos and GIFs from X (Twitter) posts and quoted posts. Adds a native download button right after the Share button.
 // @author       alexeygasenko
 // @homepageURL  https://github.com/alexeygasenko/tweet-video-saver
 // @supportURL   https://github.com/alexeygasenko/tweet-video-saver/issues
@@ -439,8 +439,8 @@
                             reject(new Error(`HTTP ${res.status}`));
                         }
                     },
-                    onerror: () => reject(new Error('Ошибка сети')),
-                    ontimeout: () => reject(new Error('Превышено время ожидания')),
+                    onerror: () => reject(new Error('Network error')),
+                    ontimeout: () => reject(new Error('Request timed out')),
                 });
                 return;
             }
@@ -1095,7 +1095,7 @@
 
         const header = document.createElement('div');
         header.className = 'xvd-popover-header';
-        header.textContent = items.length > 1 ? `Выберите видео (${items.length})` : 'Выбор качества';
+        header.textContent = items.length > 1 ? `Select video (${items.length})` : 'Select quality';
         pop.appendChild(header);
 
         items.forEach((item, idx) => {
@@ -1106,8 +1106,8 @@
             meta.className = 'xvd-popover-meta';
             const srcLabel =
                 item.source === 'quote'
-                    ? `Цитата${item.screenName ? ' @' + item.screenName : ''}`
-                    : `Пост${item.screenName ? ' @' + item.screenName : ''}`;
+                    ? `Quote${item.screenName ? ' @' + item.screenName : ''}`
+                    : `Post${item.screenName ? ' @' + item.screenName : ''}`;
             const numLabel = items.length > 1 ? ` · #${idx + 1}` : '';
             const typeLabel = item.type === 'gif' ? ' · GIF' : '';
             const durLabel = item.durationMs ? ` · ${formatDuration(item.durationMs)}` : '';
@@ -1135,7 +1135,7 @@
                 const copyBtn = document.createElement('button');
                 copyBtn.type = 'button';
                 copyBtn.className = 'xvd-popover-item xvd-popover-item-muted';
-                copyBtn.textContent = 'Скопировать прямую ссылку MP4';
+                copyBtn.textContent = 'Copy direct MP4 link';
                 copyBtn.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -1143,8 +1143,8 @@
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard
                             .writeText(variants[0].url)
-                            .then(() => showToast('Ссылка на MP4 скопирована', 'success'))
-                            .catch(() => showToast('Не удалось скопировать ссылку', 'error'));
+                            .then(() => showToast('MP4 link copied to clipboard', 'success'))
+                            .catch(() => showToast('Failed to copy link', 'error'));
                     }
                 });
                 section.appendChild(copyBtn);
@@ -1157,7 +1157,7 @@
             const allBtn = document.createElement('button');
             allBtn.type = 'button';
             allBtn.className = 'xvd-popover-item xvd-popover-all';
-            allBtn.textContent = `Скачать все (${items.length}) в лучшем качестве`;
+            allBtn.textContent = `Download all (${items.length}) in best quality`;
             allBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -1238,7 +1238,7 @@
             }
             setButtonState(btn, 'done');
             showToast(
-                tasks.length > 1 ? `Скачано видео: ${tasks.length}` : 'Видео загружено',
+                tasks.length > 1 ? `Downloaded ${tasks.length} videos` : 'Video downloaded',
                 'success'
             );
             setTimeout(() => {
@@ -1248,7 +1248,7 @@
             }, 2500);
         } catch (err) {
             setButtonState(btn, 'error');
-            showToast(`Не удалось скачать видео: ${err?.message || 'ошибка'}`, 'error');
+            showToast(`Download failed: ${err?.message || 'unknown error'}`, 'error');
             setTimeout(() => {
                 if (btn.isConnected && btn.dataset.xvdState === 'error') {
                     setButtonState(btn, 'idle');
@@ -1269,7 +1269,7 @@
 
             if (!items || items.length === 0) {
                 setButtonState(btn, 'error');
-                showToast('Видео не найдено (возможно, пост закрытый — обновите ленту)', 'error');
+                showToast('Video not found (private post? Try refreshing the feed)', 'error');
                 setTimeout(() => {
                     if (btn.isConnected && btn.dataset.xvdState === 'error') {
                         setButtonState(btn, 'idle');
@@ -1289,12 +1289,12 @@
             const single = items[0];
             const best = single.variants && single.variants[0];
             if (!best) {
-                throw new Error('Нет доступного MP4-потока');
+                throw new Error('No MP4 stream available');
             }
             await runDownloadTasks(btn, [{ item: single, variant: best, index: 0 }], 1);
         } catch (err) {
             setButtonState(btn, 'error');
-            showToast(`Ошибка: ${err?.message || 'неизвестная ошибка'}`, 'error');
+            showToast(`Error: ${err?.message || 'unknown error'}`, 'error');
             setTimeout(() => {
                 if (btn.isConnected && btn.dataset.xvdState === 'error') {
                     setButtonState(btn, 'idle');
@@ -1311,8 +1311,8 @@
         btn.dataset.xvdBusy = '0';
 
         const tooltipText = isQuoteOnly
-            ? 'Скачать видео из цитаты (ПКМ — выбор качества)'
-            : 'Скачать видео (ПКМ — выбор качества)';
+            ? 'Download quoted video (Right-click for quality)'
+            : 'Download video (Right-click for quality)';
         btn.setAttribute('aria-label', tooltipText);
         btn.title = tooltipText;
 
@@ -1408,8 +1408,8 @@
         if (existingBtn) {
             // Update tooltip if quote-only status changed on recycled node
             const tooltipText = isQuoteOnly
-                ? 'Скачать видео из цитаты (ПКМ — выбор качества)'
-                : 'Скачать видео (ПКМ — выбор качества)';
+                ? 'Download quoted video (Right-click for quality)'
+                : 'Download video (Right-click for quality)';
             if (existingBtn.title !== tooltipText) {
                 existingBtn.title = tooltipText;
                 existingBtn.setAttribute('aria-label', tooltipText);
